@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?> 
+<Configuration debug="true"  
+	xmlns:log4j="http://jakarta.apache.org/log4j/">
+	 
+	<!-- Appenders --> 
+	<Appenders> 
+		<Console name="Console" target="SYSTEM_OUT">
+			<PatternLayout pattern="%-5p: %c - %m%n" />
+		</Console> 
+	</Appenders>
+	
+	 <!-- Application Loggers -->
+	 <Loggers>
+		<Logger name="jdbc" level="OFF" additivity="false">
+	    	<AppenderRef ref="Console" />
+	    </Logger>
+
+		<Logger name="jdbc.audit" level="OFF" additivity="false">
+	    	<AppenderRef ref="Console" />
+	    </Logger>
+
+		<Logger name="jdbc.sqlonly" level="OFF" additivity="false">
+	    	<AppenderRef ref="Console" />
+	    </Logger>
+	    
+		<Logger name="jdbc.sqltiming" level="INFO" additivity="false">
+	    	<AppenderRef ref="Console" />
+	    </Logger>
+		
+ 		<Root level="INFO">
+   			<AppenderRef ref="Console"/>
+  		</Root>	  
+	 </Loggers>
+	 
+</Configuration> 
